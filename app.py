@@ -45,7 +45,7 @@ countries = [
     "Czech Republic", "Hungary", "Romania", "Slovakia", "Cyprus", "Iceland", "European Economic Area",
     "Morocco", "Qatar", "Oman", "Kuwait", "Bahrain",
     "Japan", "South Korea", "Hong Kong SAR", "Singapore", "Australia", "New Zealand", "Turkey", "Canada",
-    "Bosnia and Herzegovina", "Albania", "Ukraine", "Russia", "South Africa", "Mauritius", "Greenland",
+    "Bosnia and Herzegovina", "Albania"
 ]
 
 excluded_countries = ["United States", "USA", "États-Unis", "India", "Pakistan", "Philippines", "Israel", "Vietnam"]
@@ -58,7 +58,7 @@ keywords_for_scraping = [ # Keywords used to search on LinkedIn
 
 # Keywords for the "Linkedin Worldwide" sheet filter
 linkedin_worldwide_filter_keywords = [
-    "n8n", "zapier", "make.com", "integromat"
+    "n8n", "zapier", "make.com", "integromat","copilot studio"
 ]
 
 # ==========================================
@@ -306,8 +306,19 @@ else:
 
     # Select and reorder columns for "Linkedin Worldwide" sheet (including Email)
     filtered_worldwide_df = filtered_worldwide_df[[
-        "Date", "title", "company", "country", "link", "Email", "searched_keyword", "found_linkedin_worldwide_keywords"
-    ]].rename(columns={"found_linkedin_worldwide_keywords": "Found Keywords"})
+        "Date",
+        "title",
+        "company",
+        "country",
+        "link",
+        "Email",
+        "searched_keyword",
+        "found_linkedin_worldwide_keywords",
+        "description"
+    ]].rename(columns={
+        "found_linkedin_worldwide_keywords": "Found Keywords",
+        "description": "Job Description"
+    })
 
     print(f"Jobs for 'Linkedin Worldwide' sheet (unique and filtered): {len(filtered_worldwide_df)}")
 
@@ -358,8 +369,17 @@ else:
             filtered_worldwide_df.values.tolist()
         )
     else:
-        sheet_worldwide.update([["Date", "title", "company", "country", "link", "Email", "searched_keyword", "Found Keywords"]])
-    print(f"✅ Data successfully updated in '{WORKSHEET_NAME_WORLDWIDE}'!")
+        sheet_worldwide.update([[
+            "Date",
+            "title",
+            "company",
+            "country",
+            "link",
+            "Email",
+            "searched_keyword",
+            "Found Keywords",
+            "Job Description"
+        ]])
 
     # --- Update "Count Skills" Sheet ---
     WORKSHEET_NAME_COUNT_SKILLS = 'Count Skills'
